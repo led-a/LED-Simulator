@@ -1,4 +1,4 @@
-const CACHE_NAME = "led-simulator-v1.0.2";
+const CACHE_NAME = "led-simulator-v1.0.3";
 
 
 // ========================================
