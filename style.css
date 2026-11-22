@@ -1337,10 +1337,6 @@ input[type="number"]::-webkit-outer-spin-button {
         padding: 10px;
     }
 
-    body {
-        font-size: 40px;
-    }
-
     #buttonGroup {
         grid-template-columns: repeat(1, 1fr);
     }
@@ -1802,7 +1798,7 @@ a,
     #departureBoardOptionGroups,
     #departureBoardSelectedItems,
     #departureBoardItemButtons {
-        grid-template-columns: repeat(1, 1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -2151,6 +2147,9 @@ a,
     .departureBoardDisplayActions {
         grid-template-columns: repeat(1, 1fr);
     }
+    #departureBoardOptionGroups {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 #departureBoardDeleteDisplayButton {
@@ -2178,4 +2177,34 @@ a,
 
 #departureBoardDisplayPlaybackButton {
     color: white;
+}
+
+@media (max-width: 768px) {
+    #departureBoard:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        align-items: stretch;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #departureBoard > main {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    #departureBoard > aside {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: auto;
+        overflow-y: visible;
+    }
+
+    #departureBoardDisplayTabs {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
 }
