@@ -1921,18 +1921,21 @@ tittle.addEventListener("click", returnToVehicleSelector);
 
 async function returnToVehicleSelector() {
     const returningFromMessageBoard = isMessageBoard;
+    const returningFromDepartureBoard = isDepartureBoard;
 
     const simulatorForGuard = document.getElementById("simulator");
     const messageBoardForGuard = document.getElementById("messageBoard");
+    const departureBoardForGuard = document.getElementById("departureBoard");
 
     if (
         simulatorForGuard?.dataset.returning === "true" ||
-        messageBoardForGuard?.dataset.returning === "true"
+        messageBoardForGuard?.dataset.returning === "true" ||
+        departureBoardForGuard?.dataset.returning === "true"
     ) {
         return;
     }
 
-    if (!returningFromMessageBoard) {
+    if (!returningFromMessageBoard && !returningFromDepartureBoard) {
         const simulator = document.getElementById("simulator");
         const vehicleSelector = document.getElementById("vehicleSelector");
 
@@ -2020,7 +2023,7 @@ async function returnToVehicleSelector() {
         } finally {
             delete simulator.dataset.returning;
         }
-    } else {
+    } else if (returningFromMessageBoard) {
         const messageBoard = document.getElementById("messageBoard");
         const vehicleSelector = document.getElementById("vehicleSelector");
 
@@ -2061,6 +2064,38 @@ async function returnToVehicleSelector() {
             await transitionPromise;
         } finally {
             delete messageBoard.dataset.returning;
+        }
+    } else {
+        isDepartureBoardActive = false;
+        const departureBoard = document.getElementById("departureBoard");
+        const directionSidebar = document.getElementById("sidebar");
+        const vehicleSelector = document.getElementById("vehicleSelector");
+
+        if (!departureBoard || !directionSidebar || !vehicleSelector) return;
+
+        if (departureBoard.dataset.returning === "true") return;
+        departureBoard.dataset.returning = "true";
+
+        try {
+            await showScreenSmoothly(
+                vehicleSelector,
+                document.getElementById("simulator"),
+                () => {
+                    // 発車標画面を非表示
+                    departureBoard.hidden = true;
+
+                    // 方向幕のサイドバーを再表示
+                    directionSidebar.hidden = false;
+
+                    // 発車標モードを解除
+                    isDepartureBoard = false;
+
+                    // シミュレーター用のクラスを解除
+                    document.body.classList.remove("simulatorMode");
+                }
+            );
+        } finally {
+            delete departureBoard.dataset.returning;
         }
     }
 }
@@ -2416,6 +2451,12 @@ const messageBoardBtn = document.getElementById("messageBoardBtn");
 messageBoardBtn.addEventListener("click", async () => {
     isMessageBoard = true;
     await startMessageBoard();
+});
+
+const departureBoardBtn = document.getElementById("departureBoardBtn");
+departureBoardBtn.addEventListener("click", async () => {
+    isDepartureBoard = true;
+    await selectDepartureBoard();
 });
 
 async function startMessageBoard() {

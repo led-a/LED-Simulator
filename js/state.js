@@ -72,8 +72,13 @@ let destinationCycleSmallMode = "destination";
 let isMessageBoard = false;
 let messageBoardScroll = false;
 
+let isDepartureBoard = false;
+
 let nexAnimation = false;
 let isStartNexAnimation = false;
 let gAnimationNumber = 0;
+
+let isDepartureBoardActive = false;
+let departureBoardTimeFont = null;
 
 const langs = ["ja", "en"];
